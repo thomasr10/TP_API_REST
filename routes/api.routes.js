@@ -1,21 +1,14 @@
 const express = require('express');
 const { register, login } = require('../Controllers/UserController');
 const { checkEmailAndPassword } = require('../middlewares/userMiddleware');
+const { listSlots } = require('../controllers/slot.controller');
+const { reserveSlot } = require('../controllers/reservation.controller');
+const { validateReservation } = require('../middlewares/validation.middleware');
 
 const router = express.Router();
 
-router.get('/slots', (req, res) => {
-  res.status(501).json({
-    message: 'La consultation des créneaux n’est pas encore implémentée.'
-  });
-});
-
-router.post('/reservations', (req, res) => {
-  res.status(501).json({
-    message: 'La réservation des créneaux n’est pas encore implémentée.'
-  });
-});
-
+router.get('/slots', listSlots);
+router.post('/reservations', validateReservation, reserveSlot);
 
 // USERS ROUTES
 router.post('/users/register', checkEmailAndPassword, register);
