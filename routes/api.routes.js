@@ -1,4 +1,6 @@
 const express = require('express');
+const { register, login } = require('../Controllers/UserController');
+const { checkEmailAndPassword } = require('../middlewares/userMiddleware');
 
 const router = express.Router();
 
@@ -13,5 +15,10 @@ router.post('/reservations', (req, res) => {
     message: 'La réservation des créneaux n’est pas encore implémentée.'
   });
 });
+
+
+// USERS ROUTES
+router.post('/users/register', checkEmailAndPassword, register);
+router.post('/users/login', checkEmailAndPassword, login)
 
 module.exports = router;
