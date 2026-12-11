@@ -3,7 +3,11 @@ const crypto = require("crypto");
 let accessToken = null;
 
 function generateToken() {
-    accessToken = crypto.randomBytes(16).toString("hex");
+    const token = crypto.randomBytes(16).toString("hex");
+    accessToken = token;
+    return token;
 };
 
-module.exports = { generateToken, accessToken };
+module.exports = { generateToken, get accessToken() {
+    return accessToken;
+} };

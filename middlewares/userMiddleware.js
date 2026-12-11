@@ -1,4 +1,4 @@
-const { accessToken } = require("../utils/generateToken");
+const tokenUtils = require("../utils/generateToken");
 
 function checkEmailAndPassword(req, res, next) {
     if (!req.body.email || !req.body.password) {
@@ -8,7 +8,7 @@ function checkEmailAndPassword(req, res, next) {
 };
 
 function checkToken(req, res, next) {
-    if (req.headers["x-access-token"] !== accessToken) {
+    if (req.headers["x-access-token"] !== tokenUtils.accessToken) {
         return res.status(401).json({ message: "Vous ne pouvez pas effectuer l'action souhaitée." });
     }
     next();

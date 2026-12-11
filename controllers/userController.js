@@ -35,9 +35,9 @@ function login(req, res) {
         return res.status(400).json({ message: "Mot de passe invalide" });
     }
 
-    generateToken();
+    const token = generateToken();
     
-    return res.status(200).json({ message: "Connexion réussie" });
+    return res.status(200).json({ message: "Connexion réussie", token });
 }
 
 module.exports = { register, login };
